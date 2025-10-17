@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Perfil</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 5px;
+      text-decoration: none;
+      color: white;
+      background-color: #4CAF50;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .links a:hover {
+      background-color: #45a049;
+    }
+
+    input, button {
+      padding: 8px;
+      margin-top: 10px;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    button {
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0b7dda;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img id="foto" src="https://via.placeholder.com/150" alt="Foto de Perfil">
+    <h1 id="nome">Seu Nome Aqui</h1>
+
+    <input type="text" id="inputNome" placeholder="Digite seu nome">
+    <button onclick="atualizarNome()">Atualizar Nome</button>
+
+    <input type="text" id="inputFoto" placeholder="URL da sua foto">
+    <button onclick="atualizarFoto()">Atualizar Foto</button>
+
+    <h3>Meus Links:</h3>
+    <div class="links" id="links">
+      <a href="https://www.instagram.com" target="_blank">Instagram</a>
+      <a href="https://www.github.com" target="_blank">GitHub</a>
+    </div>
+
+    <input type="text" id="inputLinkNome" placeholder="Nome do Link">
+    <input type="text" id="inputLinkUrl" placeholder="URL do Link">
+    <button onclick="adicionarLink()">Adicionar Link</button>
+  </div>
+
+  <script>
+    function atualizarNome() {
+      let novoNome = document.getElementById("inputNome").value;
+      if(novoNome) {
+        document.getElementById("nome").innerText = novoNome;
+        document.getElementById("inputNome").value = "";
+      }
+    }
+
+    function atualizarFoto() {
+      let novaFoto = document.getElementById("inputFoto").value;
+      if(novaFoto) {
+        document.getElementById("foto").src = novaFoto;
+        document.getElementById("inputFoto").value = "";
+      }
+    }
+
+    function adicionarLink() {
+      let nome = document.getElementById("inputLinkNome").value;
+      let url = document.getElementById("inputLinkUrl").value;
+
+      if(nome && url) {
+        let novoLink = document.createElement("a");
+        novoLink.href = url;
+        novoLink.target = "_blank";
+        novoLink.innerText = nome;
+
+        document.getElementById("links").appendChild(novoLink);
+
+        document.getElementById("inputLinkNome").value = "";
+        document.getElementById("inputLinkUrl").value = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
